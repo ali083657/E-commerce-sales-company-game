@@ -35,6 +35,9 @@ header{position:fixed;top:0;left:0;right:0;background:linear-gradient(#000b,#000
 @media(orientation:landscape){.ctl{width:auto}}
 @media(orientation:landscape) and (max-height:520px){.pill{font-size:.72rem}.pill b{font-size:.95rem}.ctl button{min-width:36px;height:32px;font-size:.8rem}#tasks{font-size:.72rem;max-width:260px}#view{left:8px;right:auto;bottom:8px;width:min(340px,48vw);max-height:calc(100vh - 70px);margin:0;border-radius:10px}}
 @media(min-width:900px) and (min-height:521px){.ctl button{min-width:52px;height:44px}.pill{padding:4px 18px}#tasks{font-size:.95rem;right:14px}#view{left:14px;right:auto;bottom:14px;width:420px;max-height:calc(100vh - 110px);margin:0;border-radius:12px}#toast{left:auto;width:360px}}
+#menu:empty{display:none}#menu{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#0b1420aa;overflow:auto;padding:14px}
+.mbox{display:flex;flex-direction:column;gap:10px;width:min(320px,100%);margin:auto;text-align:center;background:var(--card);border:4px solid #0a0806;border-radius:14px;padding:18px;box-shadow:6px 6px 0 #0a0806}.mbox h1{margin:0;font-size:2.2rem;font-weight:900}.mbox p{margin:0}.mbox button{padding:8px;font-size:1.05rem}
+@media(max-height:520px){.mbox{gap:6px;padding:10px}.mbox h1{font-size:1.4rem}.mbox button{padding:3px;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -47,6 +50,21 @@ header{position:fixed;top:0;left:0;right:0;background:linear-gradient(#000b,#000
 </main>
 <div id="toast"></div>
 <input type="file" id="load" accept=".json,application/json" hidden>
+<div id="menu"></div>
+<script>
+let LANG='ar';try{LANG=localStorage.getItem('sharikati_lang')||'ar'}catch(e){}if(location.hash==='#en')LANG='en';if(location.hash==='#ar')LANG='ar';
+let tr=x=>x;
+if(LANG==='en'){
+ const D=`أكمل اللعب=Continue|لعبة جديدة=New game|اضغط مرة ثانية، التقدم الحالي ينمسح=Press again: current progress will be erased|شركتي=My Company|محاكي التجارة=Trading Simulator|د.ع=IQD|سماعات=Headphones|مصباح=Lamp|ساعة ذكية=Smart watch|خلاط محمول=Portable blender|شاحن سريع=Fast charger|ماوس لاسلكي=Wireless mouse|كيبورد=Keyboard|باور بانك=Power bank|نظارة شمسية=Sunglasses|عطر=Perfume|يد تحكم=Gamepad|كاميرا مراقبة=Security camera|الرخيص=Cheap|المتوسط=Standard|السريع الممتاز=Fast premium|غرفة بالبيت=Home room|مكتب=Office|مخزن كبير=Big warehouse|خدمة العملاء=Customer service|مجهز طلبات=Order packer|ميديا باير=Media buyer|شباب=Youth|نساء=Women|عوائل=Families|علي=Ali|زينب=Zainab|حسين=Hussein|مريم=Maryam|مصطفى=Mustafa|نور=Noor|أحمد=Ahmed|سارة=Sara|كرار=Karrar|رقية=Ruqaya|ماكنة تغليف=Packing machine|التغليف أسرع=Faster packing|ركن چاي=Tea corner|مزاج العمال يزيد كل يوم=Staff mood rises daily|سبلت=Air conditioner|شكل أحلى ومزاج أعلى فوراً=Nicer look, instant mood boost|يوم=Day|صافي الربح للطلبية=Net profit per order|البيع=Sale|ناقص الجملة=minus wholesale|ناقص الإعلان=minus ad|تقريباً=About|طلب باليوم، يعني=orders a day, so|أفضل سعر=Best price|استخدمه=Use it|سيارة التوصيل عطلانة، تتأخر لرحلة المسا=The truck broke down, it will come in the evening|خلصت مهمة اليوم، مكافأة=Daily task done, reward|السيارة أخذت=The truck took|طلب من الشركة، دخل=orders, you received|تسلّم=Delivered|طلب وراجع=orders, returned|زبون معصب لأن طلبه تأخر=A customer is angry about a late order|عوّضه بـ=Compensate with |طنّشه=Ignore|الموظفين يريدون إكرامية=The staff want a bonus|ادفع=Pay|ارفض=Refuse|مشهور يعرض يعلن للسماعات بـ=An influencer offers to promote headphones for |وافق=Accept|ممكن يفشل=may fail|الإعلان ضرب=The promo went viral|الإعلان ما جاب نتيجة=The promo brought nothing|لا=No|محل يريد=A shop wants|سماعة جملة بـ=headphones wholesale at |للوحدة=each|بيعه=Sell|ما عندك=You don't have|سماعة=headphones|ترند=Trending|مطلوب اليوم=is in demand today|منافس نزّل سعر=A competitor cut the price of|تغيّر سعر المورد=Supplier price changed|استقال=quit|خلص يوم=End of day|المبيعات=Sales|البضاعة=Stock bought|الإعلانات=Ads|رواتب ومصاريف=Salaries and costs|صرفت أكثر مما دخل=You spent more than you earned|أغلبها ممكن بضاعة باقية بالمخزن=much of it may be stock still in storage|ربحت=Profit|وصلت=Arrived|ساعة الذروة، الطلبات تتضاعف=Rush hour, orders double|المدير=Manager|المشتريات=Purchasing|التجهيز=Packing|المحاسب=Accountant|هوية الشركة=Company identity|لون=Color|مهمة اليوم=Today's task|ارسل=Ship|طلب=order|الموظفين=Staff|الإيجار=Rent|باليوم، مسلّم=per day, delivered|ترقية إلى=Upgrade to|تحتاج=needs|طلب مسلّم=delivered orders|قرض البنك، المتبقي=Bank loan, remaining|خذ مليون=Borrow a million|ترجعه=repay|السجل=Log|حفظ التقدم=Save progress|ينحفظ تلقائياً بهذا المتصفح. حتى تنقله لجهاز ثاني نزّل ملف الحفظ=Saved automatically in this browser. To move it to another device, download the save file|نزّل ملف الحفظ=Download save file|استرجع من ملف=Restore from file|ابدأ من جديد=Start over|التوظيف=Hiring|مبيعات أمس=Yesterday's sales|الراتب ينخصم كل يوم، وظّف إذا الطلبات أكثر من طاقتك=Salaries are paid daily; hire when orders exceed your capacity|عندك=Owned|مهارة=Skill|مزاج=Mood|راتب=Salary|زيادة راتب=Raise|تقليل=Cut|تدريب=Train|طرد=Fire|المخزن=Warehouse|بالمخزن=in stock|بالطريق=on the way|اشتريتها بالجملة=Bought at|تبيعها=selling at|سعر السوق=Market price|للقطعة=per piece|يوم، جودة=day(s), quality|اشتري=Buy|تنفتح من تكبر الشركة=Unlocks as the company grows|جمهور اليوم الأنشط=Most active audience today|وظّف ميديا باير حتى يحلله، أو جرّب وراقب الطلبات=Hire a media buyer to analyse it, or test and watch|سعر الجملة=Wholesale price|سعر البيع=Sale price|سعر الإعلان لكل طلبية=Ad cost per order|شغّل الإعلان=Run ad|أوقف الإعلان=Stop ad|الإعلان متوقف=Ad is off|طلب باليوم=orders a day|المخزن فارغ=Out of stock|تلقائي=Automatic|أداء أقل=weaker|يدوي=Manual|تختار الجمهور=you pick the audience|يحتاج ميديا باير موظف=Needs a hired media buyer|طلبات تنتظر التأكيد=Orders awaiting confirmation|اتصل وأكّد=Call and confirm|للتجهيز=To pack|جاهز=Ready|قيد التوصيل=Out for delivery|السيارة تجي الساعة=Truck arrives at|و=and|غلّف=Pack|صافي الحركة اليومية=Daily net flow|مبيعات=Sales|بضاعة=stock|إعلانات=ads|مقهى=Cafe|ساعات=Watches|إلكترونيات=Electronics|مجوهرات=Jewelry|أزياء=Fashion|مطعم=Restaurant|الشركة كبرت=The company grew|عاشت إيدكم=Great job everyone|وصل طلب=New order|خلص=Done|تعبان=Tired|چاي طيب=Nice tea|ماشي الشغل=Going well|أنت=You|المخزن فارغ، اشترِ من المشتريات=Out of stock, buy from the warehouse|اضغط لوحة=Tap the|الإعلانات وحط سعر الإعلان واضغط شغّل الإعلان=ads desk, set an ad cost and press Run ad|طلب ينتظر التأكيد=order(s) to confirm|طلب ينتظر التغليف=order(s) to pack|الشغل ماشي=All running|حساب البنك=Bank account|هدف المبيعات تحقق، مكافأة=Sales goal reached, reward|إظهار المهمات=Show tasks|إخفاء=Hide|مهمات اليوم=Today's tasks|للترقية=To upgrade|هسه=Now|سد=Close|يوم جديد=New day|أهلاً مدير=Welcome, boss|اشترِ بضاعة، حدد السعر وميزانية الإعلان، أكّد الطلبات وغلّفها. السيارة تاخذها=Buy stock, set price and ad cost, confirm and pack orders. The truck takes them at|والفلوس تدخل باليوم الثاني. وظّف ناس حتى يشتغلون بدالك=and pays you right away. Hire people to work for you|ابدأ=Start|الشركة أفلست=The company went bankrupt|المتصفح ما يسمح بملء الشاشة هنا=Full screen is not allowed here|متصفحك ما يدعم ملء الشاشة، أضف اللعبة للشاشة الرئيسية=No full screen in this browser; add the game to your home screen|مبروك الترقية=Congrats on the upgrade|رجع تقدمك=Progress restored|هذا مو ملف حفظ صحيح=Not a valid save file|المكتب 3D ما اشتغل بهذا المتصفح=The 3D office could not start in this browser`.split('|').map(p=>p.split('=')),L='\\u0621-\\u065F\\u0686';
+ D.sort((a,b)=>b[0].length-a[0].length);
+ const R=D.map(([a,b])=>[a,new RegExp('(?<!['+L+'])'+a.replace(/[.()]/g,'\\$&')+'(?!['+L+'])','g'),b]);
+ tr=x=>{x=String(x);if(!/[\u0621-\u06ff]/.test(x))return x;for(const[a,r,b]of R)if(x.includes(a))x=x.replace(r,b);return x.replace(/،/g,',')};
+ const P=CanvasRenderingContext2D.prototype;['fillText','strokeText','measureText'].forEach(n=>{const o=P[n];P[n]=function(t,...a){if(!this.canvas.dataset.raw){t=tr(t);if(!/[\u0621-\u06ff]/.test(t))this.direction='ltr'}return o.call(this,t,...a)}});
+ const walk=n=>{if(n.nodeType===3){if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode&&n.parentNode.nodeName))return;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}else if(n.tagName!=='SCRIPT'&&n.tagName!=='STYLE')n.childNodes.forEach(walk)};
+ new MutationObserver(l=>l.forEach(m=>m.type==='characterData'?walk(m.target):m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true,characterData:true});
+ document.documentElement.lang='en';document.documentElement.dir='ltr';document.title=tr(document.title);
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const KEY='sharikati3',$=id=>document.getElementById(id),R=Math.random,f=n=>Math.round(n).toLocaleString('en')+' د.ع',cl=n=>Math.max(0,Math.min(100,n));
@@ -63,7 +81,8 @@ function beep(fr,d){if(S.mute||!ac)return;const o=ac.createOscillator(),v=ac.cre
 let S=fresh(),tab='',speed=1,hold=false,last='';
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.p)S=Object.assign(S,s)}catch(e){}
 while(S.p.length<PR.length)S.p.push(fresh().p[S.p.length]);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let inMenu=true,sure=false,hasSave=false;try{hasSave=!!localStorage.getItem(KEY)}catch(e){}
+const save=()=>{if(!hasSave)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function note(m){S.log.unshift(`يوم ${S.day}: ${m}`);S.log.length=Math.min(S.log.length,30);const d=document.createElement('div');d.textContent=m;$('toast').append(d);if($('toast').children.length>3)$('toast').firstChild.remove();setTimeout(()=>d.remove(),4000)}
 const pay=(n,k)=>{S.money-=n;S.today[k]+=n};
 const used=()=>S.p.reduce((a,p)=>a+p.stock,0)+S.inc.reduce((a,i)=>a+i.n,0);
@@ -398,7 +417,7 @@ function init3d(){
   const key=S.lv+S.name+S.color;if(key===look)return;look=key;
   ['#5b7488','#6d8598','#b98d5f','#c79c6c'].forEach((c,i)=>M(c).color.set(STYLE[S.lv][i]));M('brand').color.set(S.color);
   lv0.visible=!S.lv;lv1.visible=S.lv>0;lv2.visible=S.lv===2;truck.scale.setScalar(S.lv===2?1.25:1);
-  const x=sign.image.getContext('2d');x.fillStyle='#0a0806';x.fillRect(0,0,512,128);x.fillStyle=S.color;x.fillRect(10,10,492,108);x.direction='rtl';x.textAlign='center';x.font='900 66px Cairo,Tahoma';x.lineWidth=12;x.strokeStyle='#0a0806';x.strokeText(S.name,256,88,470);x.fillStyle='#fff';x.fillText(S.name,256,88,470);sign.needsUpdate=true;
+  sign.image.dataset.raw=1;const shown=S.name==='شركتي'?tr(S.name):S.name,x=sign.image.getContext('2d');x.fillStyle='#0a0806';x.fillRect(0,0,512,128);x.fillStyle=S.color;x.fillRect(10,10,492,108);x.direction='rtl';x.textAlign='center';x.font='900 66px Cairo,Tahoma';x.lineWidth=12;x.strokeStyle='#0a0806';x.strokeText(shown,256,88,470);x.fillStyle='#fff';x.fillText(shown,256,88,470);sign.needsUpdate=true;
  }
  const tea=group(-8,0,3.2);box(tea,.9,.8,.7,'#8b5e3c',0,.4,0);box(tea,.3,.3,.3,'#c9ced6',0,.95,0);for(const x of[-.3,.3])box(tea,.1,.14,.1,'#fff',x,.88,.15);
  const loader=person('#3b6b35',1),lbox=carton(loader,0,1.15,.4,.5);
@@ -483,8 +502,14 @@ function hint(){
  const n=S.orders.filter(o=>o.st===0).length,m=count(1);
  return S.p.every(p=>!p.stock)&&!S.inc.length?'📦 المخزن فارغ، اشترِ من المشتريات':!S.p.some(p=>p.stock&&p.budget&&p.on!==false)?'📱 اضغط لوحة 📱 الإعلانات وحط سعر الإعلان واضغط شغّل الإعلان':n?`📞 ${n} طلب ينتظر التأكيد`:m?`🧰 ${m} طلب ينتظر التغليف`:'✅ الشغل ماشي';
 }
+let menuH='';
+function menu(){
+ const h=!inMenu?'':`<div class="mbox"><h1>شركتي</h1><p>محاكي التجارة</p>${btn('play',0,'▶ أكمل اللعب',!hasSave,'go')}${hasSave?`<small>يوم ${S.day}، ${f(S.money)}</small>`:''}${btn('neu',0,sure?'⚠️ اضغط مرة ثانية، التقدم الحالي ينمسح':'✨ لعبة جديدة',0,hasSave?'':'go')}${btn('imp',0,'⬆️ استرجع من ملف')}${btn('lang',0,LANG==='ar'?'🌐 English':'🌐 العربية')}</div>`;
+ if(h!==menuH)$('menu').innerHTML=menuH=h;
+}
 function draw(){
- $('top').innerHTML=`<div class="hud"><div class="pill"><small>حساب البنك</small><b>${f(S.money)}</b></div><div class="pill"><span>يوم ${S.day}، ${String(S.t/60|0).padStart(2,'0')}:${String(S.t%60).padStart(2,'0')}</span><span>⭐ ${Math.round(S.rep)}%</span></div><div class="ctl">${[0,1,2,4].map(x=>btn('speed',x,x?x+'x':'⏸',0,speed===x?'go':'')).join('')}${btn('mute',0,S.mute?'🔇':'🔊')}${btn('full',0,'⛶')}</div></div>`;
+ menu();
+ $('top').innerHTML=`<div class="hud"><div class="pill"><small>حساب البنك</small><b>${f(S.money)}</b></div><div class="pill"><span>يوم ${S.day}، ${String(S.t/60|0).padStart(2,'0')}:${String(S.t%60).padStart(2,'0')}</span><span>⭐ ${Math.round(S.rep)}%</span></div><div class="ctl">${[0,1,2,4].map(x=>btn('speed',x,x?x+'x':'⏸',0,speed===x?'go':'')).join('')}${btn('mute',0,S.mute?'🔇':'🔊')}${btn('full',0,'⛶')}${btn('menu',0,'☰')}</div></div>`;
  {const G=S.goal,need=100000+S.lv*200000,nx=LV[S.lv+1],li=(ok,t)=>`<div>${ok?'✅':'⬜'} ${t}</div>`;
  if(!G.m&&S.today.in>=need){G.m=1;S.money+=20000;note('🏆 هدف المبيعات تحقق، مكافأة 20,000')}
  $('tasks').style.top=$('top').parentNode.offsetHeight+4+'px';
@@ -494,10 +519,15 @@ function draw(){
  if(S.pop)h=card(S.pop+'<br>'+btn('okpop',0,'يوم جديد',0,'go'))
  if(!S.seen)h=card(`<b>أهلاً مدير!</b><p>اشترِ بضاعة، حدد السعر وميزانية الإعلان، أكّد الطلبات وغلّفها. السيارة تاخذها 13:00 و 19:00 والفلوس تدخل باليوم الثاني. وظّف ناس حتى يشتغلون بدالك.</p>${btn('start',0,'ابدأ',0,'go')}`)+h;
  if(S.money<-200000)h=card(`<b>الشركة أفلست</b> ${btn('reset',0,'ابدأ من جديد',0,'go')}`);
+ if(inMenu)h='';
  if(h!==last&&document.activeElement.tagName!=='INPUT'){$('view').innerHTML=last=h}
 }
 const by=i=>S.staff.find(e=>e.id==i),ord=i=>S.orders.find(o=>o.id==i);
 const A={
+play:()=>{inMenu=false;sure=false},
+neu:()=>{if(hasSave&&!sure){sure=true;return}S=fresh();hasSave=true;sure=false;inMenu=false;tab='';last=''},
+menu:()=>{save();inMenu=true;sure=false;tab=''},
+lang:()=>{const n=LANG==='ar'?'en':'ar';save();try{localStorage.setItem('sharikati_lang',n)}catch(e){}location.hash=n;location.reload()},
 tab:i=>tab=i,tk:()=>S.hideTasks=!S.hideTasks,full:()=>{const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen().catch(()=>note('المتصفح ما يسمح بملء الشاشة هنا'));else note('متصفحك ما يدعم ملء الشاشة، أضف اللعبة للشاشة الرئيسية')},exp:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='sharikati-save.json';document.body.append(a);a.click();a.remove()},imp:()=>$('load').click(),color:c=>S.color=c,mute:()=>S.mute=!S.mute,okpop:()=>S.pop='',ans:i=>{const q=Q[S.ask];S.ask=null;q[+i][1]()},
 up:k=>{pay(UP[k][1],'buy');S.up[k]=1;if(k==='ac')S.staff.forEach(e=>e.mood=cl(e.mood+20))},
 train:i=>{pay(50000,'pay');const e=by(i);e.skill=Math.min(2,e.skill+.15);e.mood=cl(e.mood+5)},speed:i=>speed=+i,start:()=>S.seen=true,
@@ -523,9 +553,9 @@ document.addEventListener('change',e=>{if('name' in e.target.dataset)e.target.bl
 addEventListener('pointerdown',()=>hold=true);
 ['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>setTimeout(()=>hold=false,100)));
 $('load').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
- try{const x=JSON.parse((await file.text()).replace(/[<>]/g,''));if(!x.p||!x.goal||!x.staff)throw 0;S=x;S.pop='';while(S.p.length<PR.length)S.p.push(fresh().p[S.p.length]);last='';save();note('✅ رجع تقدمك')}catch(err){note('⚠️ هذا مو ملف حفظ صحيح')}draw()};
+ try{const x=JSON.parse((await file.text()).replace(/[<>]/g,''));if(!x.p||!x.goal||!x.staff)throw 0;S=x;S.pop='';hasSave=true;inMenu=false;while(S.p.length<PR.length)S.p.push(fresh().p[S.p.length]);last='';save();note('✅ رجع تقدمك')}catch(err){note('⚠️ هذا مو ملف حفظ صحيح')}draw()};
 let n=0;
-setInterval(()=>{if(S.seen&&S.money>=-200000)for(let k=0;k<speed;k++)tick();if(++n%10===0)save();if(!hold)draw()},700);
+setInterval(()=>{if(!inMenu&&S.seen&&S.money>=-200000)for(let k=0;k<speed;k++)tick();if(++n%10===0)save();if(!hold)draw()},700);
 draw();try{init3d()}catch(e){stage.textContent='المكتب 3D ما اشتغل بهذا المتصفح'}
 </script>
 </body>
